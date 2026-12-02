@@ -100,3 +100,14 @@ test('T21 AC5: DEFAULT_BOOKINGS is deep-equal before and after checks', () => {
 check('T22', 'R3: reversed existing booking 720–600 -> invalid', 630, 690, 'invalid', {
   bookings: [{ id: 'b-x', start: 720, end: 600, label: 'Reversed booking' }],
 });
+// T23 Issue #2: 121 minutes is rejected with the clear message, 120 minutes is still allowed.
+test('T23 #2: 121 min shows the clear duration message; 120 min is allowed', () => {
+  const tooLong = checkAvailability(720, 841, NOW, false, fresh());
+  expect(tooLong.kind).toBe('invalid');
+  if (tooLong.kind === 'invalid') {
+    expect(tooLong.errors).toEqual([
+      'This booking is 121 minutes long, which is too long. Please pick a shorter time slot. Maximum allowed is 120 minutes.',
+    ]);
+  }
+  expect(checkAvailability(720, 840, NOW, false, fresh()).kind).toBe('available');
+});

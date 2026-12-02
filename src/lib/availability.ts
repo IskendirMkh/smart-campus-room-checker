@@ -38,7 +38,7 @@ export function checkAvailability(
 
   const duration = end - start;
   if (errors.length === 0 && duration > 120) {
-    errors.push(`Booking duration is ${duration} min. Maximum allowed is 120 minutes.`);
+        errors.push(`This booking is ${duration} minutes long, which is too long. Please pick a shorter time slot. Maximum allowed is 120 minutes.`);
   }
 
   if (errors.length > 0) {
